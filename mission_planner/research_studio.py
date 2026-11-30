@@ -155,6 +155,7 @@ def main(default_assets=None):
     parser.add_argument("--sitl-autopilot", type=Path, help="compiled PX4 tree for local Gazebo rehearsals")
     parser.add_argument("--runs", type=Path, help="directory for retained plans and simulation results")
     parser.add_argument("--sim-binding", type=Path, help="registered local simulator aircraft")
+    parser.add_argument("--gazebo-gui", action="store_true", help="show the Gazebo window during simulator runs (needs a display, e.g. WSLg)")
     args = parser.parse_args()
     if args.sim_binding and not args.sitl_autopilot:
         parser.error("--sim-binding requires --sitl-autopilot")
@@ -164,7 +165,7 @@ def main(default_assets=None):
     if args.sitl_autopilot:
         from .studio_jobs import StudioJobs
         binding = json.loads(args.sim_binding.read_text()) if args.sim_binding else None
-        jobs = StudioJobs(args.runs, args.sitl_autopilot, gui=False, binding=binding)
+        jobs = StudioJobs(args.runs, args.sitl_autopilot, gui=args.gazebo_gui, binding=binding)
     assets = Path(default_assets or ROOT / "studio-v2/dist")
     if not (assets / "index.html").exists():
         parser.error("Build the frontend in studio-v2 with npm install and npm run build.")

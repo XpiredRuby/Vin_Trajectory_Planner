@@ -85,6 +85,8 @@ python -m mission_planner.research_studio \
   --sim-binding "$HOME/px4-x500-cruise-binding.json"
 ```
 
+Add `--gazebo-gui` to watch each run in the Gazebo window (on Windows this needs WSLg). Rendering adds load, so the real-time-factor check is most reliable without it.
+
 1. Open [the connected workbench](http://127.0.0.1:18768). Use **Open project** to load the [out-and-back](../validation/2026-11-22-full-200m/out-and-back.px4-project.json), [square](../validation/2026-11-22-full-200m/square.px4-project.json), or [triangle](../validation/2026-11-22-full-200m/triangle.px4-project.json). These projects carry the matching registered profile. For your own draft, select **Registered Gazebo aircraft**.
 2. Select **Check route**. Check for a 200 m accepted route, 12 m altitude, a 5 m/s preferred speed, and the displayed fixed heading. The out-and-back, square, and triangle use 45°, 0°, and 90° respectively. Each stops at its interior vertices.
 3. Open **Simulator**, then select **Run verified route in Gazebo**. The app sends the retained plan identifier and exact CSV digest. The runner owns one headless local SITL instance at a time. Keep the Studio server open. Refreshing the same tab resumes monitoring. Select **Simulator run** in the command bar to reopen its status. **Request landing** asks the active rehearsal to land. Wait for its reported ground and disarm state.
